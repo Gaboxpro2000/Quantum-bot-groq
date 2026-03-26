@@ -1,0 +1,13 @@
+services:
+  whatsapp-bot:
+    build: .
+    container_name: quantum-bot
+    restart: always
+    # Esto carga tu API Key y otras variables del archivo .env
+    env_file:
+      - .env
+    volumes:
+      # Mantenemos la sesión de WhatsApp para no escanear el QR cada vez
+      - ./.wwebjs_auth:/app/.wwebjs_auth
+    # Opcional: Esto ayuda a que Puppeteer no se quede sin memoria compartida
+    shm_size: '512mb'
